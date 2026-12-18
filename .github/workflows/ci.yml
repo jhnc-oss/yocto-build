@@ -26,7 +26,8 @@ jobs:
       - name: Synchronize Repositories
         run: |
           PATH="${HOME}/.local/bin:${PATH}"
-          repo init -u https://github.com/jhnc-oss/yocto-manifests.git -b main
+          # TODO Revert back to main
+          repo init -u https://github.com/jhnc-oss/yocto-manifests.git -b layers_dir
           repo sync
         shell: sudo -u yocto bash --noprofile --norc -eo pipefail {0}
         working-directory: /opt/yocto
@@ -34,8 +35,8 @@ jobs:
         run: |
           export YOCTO_TARGET_ARCH=${{ matrix.arch }}
           export BB_ENV_PASSTHROUGH_ADDITIONS=YOCTO_TARGET_ARCH
-          export TEMPLATECONF=/opt/yocto/protos/meta-protos/conf/templates/default
-          source openembedded-core/oe-init-build-env
+          export TEMPLATECONF=/opt/yocto/layers/protos/meta-protos/conf/templates/default
+          source layers/openembedded-core/oe-init-build-env
           bitbake-layers show-layers
           bitbake -p zlib
           # disabled due to #69; 'world' is broken at the moment

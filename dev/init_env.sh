@@ -17,6 +17,6 @@ repo sync \
   --current-branch \
   --no-clone-bundle
 
-source openembedded-core/oe-init-build-env
+source layers/openembedded-core/oe-init-build-env
 
 exec /bin/bash
