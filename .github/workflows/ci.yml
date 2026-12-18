@@ -34,8 +34,8 @@ jobs:
         run: |
           export YOCTO_TARGET_ARCH=${{ matrix.arch }}
           export BB_ENV_PASSTHROUGH_ADDITIONS=YOCTO_TARGET_ARCH
-          export TEMPLATECONF=/opt/yocto/protos/meta-protos/conf/templates/default
-          source openembedded-core/oe-init-build-env
+          export TEMPLATECONF=/opt/yocto/layers/protos/meta-protos/conf/templates/default
+          source layers/openembedded-core/oe-init-build-env
           bitbake-layers show-layers
           bitbake -p zlib
           # disabled due to #69; 'world' is broken at the moment
