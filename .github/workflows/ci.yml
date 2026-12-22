@@ -26,8 +26,7 @@ jobs:
       - name: Synchronize Repositories
         run: |
           PATH="${HOME}/.local/bin:${PATH}"
-          # TODO Revert back to main
-          repo init -u https://github.com/jhnc-oss/yocto-manifests.git -b layers_dir
+          repo init -u https://github.com/jhnc-oss/yocto-manifests.git -b main
           repo sync
         shell: sudo -u yocto bash --noprofile --norc -eo pipefail {0}
         working-directory: /opt/yocto
